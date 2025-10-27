@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP Courant Continu vs Alternatif | Dr. A. BLORFAN</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(90deg, #1a2a6c, #b21f1f);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #fdbb2d, #b21f1f, #1a2a6c);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        h2 {
+            color: #1a2a6c;
+            border-bottom: 2px solid #fdbb2d;
+            padding-bottom: 10px;
+            margin: 25px 0 15px;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: #b21f1f;
+            margin: 20px 0 10px;
+            font-size: 1.4rem;
+        }
+        
+        .author {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .objective-box {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #1a2a6c;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .materials {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .material-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .material-item.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .material-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .part {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid #fdbb2d;
+        }
+        
+        .steps {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .steps li {
+            margin-bottom: 10px;
+        }
+        
+        .questions {
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comparison-table th, .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: center;
+        }
+        
+        .comparison-table th {
+            background-color: #1a2a6c;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .comparison-table tr:hover {
+            background-color: #e3f2fd;
+        }
+        
+        .cc-column {
+            background-color: #e8f5e9;
+        }
+        
+        .ca-column {
+            background-color: #e3f2fd;
+        }
+        
+        .animation-box {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            border: 2px dashed #1a2a6c;
+        }
+        
+        .circuit-diagram {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        
+        .measurement {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .measurement-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            margin: 10px;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .visualization {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .waveform {
+            font-family: monospace;
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 40px;
+            background: linear-gradient(90deg, #1a2a6c, #b21f1f);
+            color: white;
+            border-radius: 10px;
+        }
+        
+        .copyright {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        .contact {
+            font-size: 1rem;
+        }
+        
+        .interactive-quiz {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .quiz-item {
+            margin: 15px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .conclusion {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #ff9800;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .materials {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .badge-cc {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .badge-ca {
+            background: #2196f3;
+            color: white;
+        }
+        
+        .icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+        
+        /* Animations pour les électrons */
+        .electron-container {
+            position: relative;
+            height: 80px;
+            margin: 20px 0;
+            background: #2c3e50;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .electron {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #ffeb3b;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #ffeb3b;
+        }
+        
+        .wire {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #7f8c8d;
+            transform: translateY(-50%);
+        }
+        
+        /* Animation pour le courant continu */
+        .cc-electron {
+            animation: moveCC 3s linear infinite;
+        }
+        
+        @keyframes moveCC {
+            0% { left: 0; }
+            100% { left: 100%; }
+        }
+        
+        /* Animation pour le courant alternatif */
+        .ca-electron {
+            animation: moveCA 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes moveCA {
+            0% { left: 20%; }
+            100% { left: 80%; }
+        }
+        
+        /* Animation pour l'oscilloscope */
+        .oscilloscope {
+            position: relative;
+            height: 200px;
+            background: #1a1a1a;
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .oscilloscope-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .cc-wave {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #4caf50;
+            transform: translateY(-50%);
+        }
+        
+        .ca-wave {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            transform: translateY(-50%);
+        }
+        
+        .ca-wave-path {
+            fill: none;
+            stroke: #2196f3;
+            stroke-width: 2;
+        }
+        
+        /* Animation pour la LED */
+        .led-demo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .led {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin: 0 20px;
+            box-shadow: 0 0 10px currentColor;
+        }
+        
+        .led-cc {
+            background: #4caf50;
+            animation: pulseCC 2s infinite;
+        }
+        
+        .led-ca {
+            background: #2196f3;
+            animation: blinkCA 0.5s infinite;
+        }
+        
+        @keyframes pulseCC {
+            0% { box-shadow: 0 0 5px #4caf50; }
+            50% { box-shadow: 0 0 20px #4caf50; }
+            100% { box-shadow: 0 0 5px #4caf50; }
+        }
+        
+        @keyframes blinkCA {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0.2; }
+        }
+        
+        /* Animation pour le transformateur */
+        .transformer-demo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .coil {
+            width: 60px;
+            height: 100px;
+            position: relative;
+            margin: 0 20px;
+        }
+        
+        .coil-wire {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: #ff9800;
+            transform-origin: left center;
+        }
+        
+        .voltage-indicator {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 3px black;
+        }
+        
+        /* Animation pour les onglets */
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #1a2a6c;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            background: #e0e0e0;
+            border: none;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .tab.active {
+            background: #1a2a6c;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            gap: 20px;
+        }
+        
+        .nav-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 25px;
+            background: #1a2a6c;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            border: none;
+        }
+        
+        .nav-button:hover {
+            background: #b21f1f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .schemas-button {
+            background: #fdbb2d;
+            color: #333;
+        }
+        
+        .schemas-button:hover {
+            background: #ff9800;
+        }
+        
+        /* Styles pour les schémas détaillés */
+        .detailed-schemas {
+            display: none;
+            margin-top: 30px;
+        }
+        
+        .detailed-schemas.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        .circuit-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            transition: transform 0.3s;
+        }
+        
+        .circuit-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .circuit-header {
+            background: #1a2a6c;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .circuit-badge {
+            background: #fdbb2d;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .circuit-content {
+            padding: 20px;
+        }
+        
+        .components-list {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .components-list ul {
+            margin-left: 20px;
+        }
+        
+        .components-list li {
+            margin-bottom: 8px;
+        }
+        
+        .simulation-steps {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .simulation-steps ol {
+            margin-left: 20px;
+        }
+        
+        .simulation-steps li {
+            margin-bottom: 10px;
+        }
+        
+        .measurements {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .measurement-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #ccc;
+        }
+        
+        .tinkercad-tips {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 5px solid #2196f3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TP : Courant Continu vs Courant Alternatif</h1>
+            <div class="subtitle">Utilisation de Tinkercad pour la simulation de circuits</div>
+            <div class="author">Dr. A. BLORFAN</div>
+            <div>Année académique 2025/2026</div>
+        </header>
+        
+        <div class="navigation">
+            <button id="showSchemas" class="nav-button schemas-button">
+                <span style="margin-right: 8px;">🔌</span> Voir les Schémas Tinkercad Détaillés
+            </button>
+            <button class="nav-button" onclick="window.print()">
+                <span style="margin-right: 8px;">🖨️</span> Imprimer ce TP
+            </button>
+        </div>
+        
+        <section class="objective-box">
+            <h2>🎯 Objectifs Pédagogiques</h2>
+            <ul class="steps">
+                <li>Comprendre les différences fondamentales entre le courant continu (CC) et le courant alternatif (CA)</li>
+                <li>Visualiser les signaux CC et CA avec un oscilloscope virtuel</li>
+                <li>Mesurer la tension et l'intensité dans les deux types de circuits</li>
+                <li>Simuler des applications pratiques (alimentation d'une LED en CC, transformateur en CA)</li>
+                <li>Animer les concepts abstraits grâce à des analogies concrètes</li>
+            </ul>
+        </section>
+        
+        <section>
+            <h2>🔧 Matériel Requis (Composants Tinkercad)</h2>
+            <div class="materials">
+                <div class="material-item">Alimentation CC (batterie ou source DC)</div>
+                <div class="material-item">Générateur de signal (source CA)</div>
+                <div class="material-item">Résistances (220 Ω, 1 kΩ)</div>
+                <div class="material-item">LED</div>
+                <div class="material-item">Oscilloscope</div>
+                <div class="material-item">Multimètre numérique</div>
+                <div class="material-item">Transformateur (optionnel)</div>
+                <div class="material-item">Fils de connexion</div>
+            </div>
+        </section>
+        
+        <div class="tabs">
+            <button class="tab active" data-tab="part1">Partie 1: CC</button>
+            <button class="tab" data-tab="part2">Partie 2: CA</button>
+            <button class="tab" data-tab="part3">Comparaison</button>
+            <button class="tab" data-tab="part4">Redressement</button>
+            <button class="tab" data-tab="quiz">Quiz</button>
+        </div>
+        
+        <section class="tab-content active" id="part1">
+            <h2><span class="badge badge-cc">PARTIE 1</span> Circuit en Courant Continu (CC)</h2>
+            
+            <div class="animation-box">
+                <h3>📊 Animation: Mouvement des Électrons en CC</h3>
+                <div class="electron-container">
+                    <div class="wire"></div>
+                    <div class="electron cc-electron" style="top: 30%;"></div>
+                    <div class="electron cc-electron" style="top: 50%; animation-delay: 0.5s;"></div>
+                    <div class="electron cc-electron" style="top: 70%; animation-delay: 1s;"></div>
+                </div>
+                <p>Les électrons se déplacent dans une seule direction, comme une rivière qui coule régulièrement</p>
+            </div>
+            
+            <h3>Étapes :</h3>
+            <ol class="steps">
+                <li>Créez un circuit simple avec :
+                    <div class="circuit-diagram">
+                        +5V ───[R 220Ω]───[LED]─── GND
+                    </div>
+                </li>
+                <li>Branchez un multimètre en mode <strong>voltmètre</strong> pour mesurer la tension aux bornes de la LED</li>
+                <li>Branchez un multimètre en mode <strong>ampèremètre</strong> pour mesurer le courant</li>
+                <li>Observez le comportement de la LED</li>
+            </ol>
+            
+            <div class="led-demo">
+                <div>LED en CC:</div>
+                <div class="led led-cc"></div>
+                <div>→ Allumage constant</div>
+            </div>
+            
+            <div class="measurement">
+                <div class="measurement-item">
+                    <h4>Tension LED</h4>
+                    <p>⚡ <strong>2.1V</strong></p>
+                </div>
+                <div class="measurement-item">
+                    <h4>Courant</h4>
+                    <p>🔌 <strong>13.6 mA</strong></p>
+                </div>
+                <div class="measurement-item">
+                    <h4>Observation LED</h4>
+                    <p>💡 <strong>Allumée stable</strong></p>
+                </div>
+            </div>
+            
+            <div class="questions">
+                <h3>Questions :</h3>
+                <ul class="steps">
+                    <li>Quelle tension mesurez-vous aux bornes de la LED ?</li>
+                    <li>Quel est le courant circulant dans le circuit ?</li>
+                    <li>Que se passe-t-il si vous inversez la polarité de la source CC ?</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="tab-content" id="part2">
+            <h2><span class="badge badge-ca">PARTIE 2</span> Circuit en Courant Alternatif (CA)</h2>
+            
+            <div class="animation-box">
+                <h3>🌊 Animation: Mouvement des Électrons en CA</h3>
+                <div class="electron-container">
+                    <div class="wire"></div>
+                    <div class="electron ca-electron" style="top: 30%;"></div>
+                    <div class="electron ca-electron" style="top: 50%; animation-delay: 0.3s;"></div>
+                    <div class="electron ca-electron" style="top: 70%; animation-delay: 0.6s;"></div>
+                </div>
+                <p>Les électrons oscillent autour d'une position moyenne, comme une vague qui va et vient</p>
+            </div>
+            
+            <h3>Étapes :</h3>
+            <ol class="steps">
+                <li>Remplacez la source CC par un <strong>générateur de signal CA</strong> (réglé à 5 V, 50 Hz)</li>
+                <li>Utilisez l'<strong>oscilloscope</strong> pour visualiser le signal CA</li>
+                <li>Ajoutez une résistance de 1 kΩ en série avec le générateur</li>
+                <li>Mesurez la tension efficace (RMS) avec le multimètre</li>
+            </ol>
+            
+            <div class="led-demo">
+                <div>LED en CA:</div>
+                <div class="led led-ca"></div>
+                <div>→ Clignotement rapide (100 Hz)</div>
+            </div>
+            
+            <div class="visualization">
+                <h3>Visualisation Oscilloscope :</h3>
+                <div class="oscilloscope">
+                    <div class="oscilloscope-grid"></div>
+                    <svg class="ca-wave" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <path class="ca-wave-path" d="M0,50 Q25,10 50,50 T100,50" />
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="measurement">
+                <div class="measurement-item">
+                    <h4>Phénomène LED</h4>
+                    <p>🔄 <strong>Clignote à 100 Hz</strong></p>
+                </div>
+                <div class="measurement-item">
+                    <h4>Tension RMS</h4>
+                    <p>📏 <strong>3.54V (5V/√2)</strong></p>
+                </div>
+                <div class="measurement-item">
+                    <h4>Forme d'onde</h4>
+                    <p>🌙 <strong>Sinusoïdale</strong></p>
+                </div>
+            </div>
+            
+            <div class="questions">
+                <h3>Questions :</h3>
+                <ul class="steps">
+                    <li>Quelle forme d'onde observez-vous sur l'oscilloscope ?</li>
+                    <li>Pourquoi la LED clignote-t-elle ou ne s'allume-t-elle pas normalement ?</li>
+                    <li>Comparez la valeur RMS (multimètre) et l'amplitude crête (oscilloscope)</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="tab-content" id="part3">
+            <h2>⚡ Comparaison Côte à Côte</h2>
+            
+            <div class="animation-box">
+                <h3>Comparaison Visuelle CC vs CA</h3>
+                <div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 300px; margin: 10px;">
+                        <h4>Courant Continu (CC)</h4>
+                        <div class="oscilloscope" style="height: 150px;">
+                            <div class="oscilloscope-grid"></div>
+                            <div class="cc-wave"></div>
+                        </div>
+                        <div class="electron-container" style="height: 60px;">
+                            <div class="wire"></div>
+                            <div class="electron cc-electron" style="top: 40%;"></div>
+                        </div>
+                    </div>
+                    <div style="flex: 1; min-width: 300px; margin: 10px;">
+                        <h4>Courant Alternatif (CA)</h4>
+                        <div class="oscilloscope" style="height: 150px;">
+                            <div class="oscilloscope-grid"></div>
+                            <svg class="ca-wave" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                <path class="ca-wave-path" d="M0,50 Q25,10 50,50 T100,50" />
+                            </svg>
+                        </div>
+                        <div class="electron-container" style="height: 60px;">
+                            <div class="wire"></div>
+                            <div class="electron ca-electron" style="top: 40%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Tableau Comparatif :</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Caractéristique</th>
+                    <th class="cc-column">🔋 Courant Continu</th>
+                    <th class="ca-column">🔁 Courant Alternatif</th>
+                </tr>
+                <tr>
+                    <td><strong>Mouvement électrons</strong></td>
+                    <td class="cc-column">⬅️➡️ Unidirectionnel</td>
+                    <td class="ca-column">🔁 Va-et-vient</td>
+                </tr>
+                <tr>
+                    <td><strong>Source typique</strong></td>
+                    <td class="cc-column">🔋 Piles/Batteries</td>
+                    <td class="ca-column">🏭 Centrales électriques</td>
+                </tr>
+                <tr>
+                    <td><strong>Tension</strong></td>
+                    <td class="cc-column">📏 Constante</td>
+                    <td class="ca-column">📈 Variable sinusoïdale</td>
+                </tr>
+                <tr>
+                    <td><strong>Transport</strong></td>
+                    <td class="cc-column">🚫 Pertes importantes</td>
+                    <td class="ca-column">✅ Faibles pertes (transformateurs)</td>
+                </tr>
+                <tr>
+                    <td><strong>Applications</strong></td>
+                    <td class="cc-column">📱 Électronique</td>
+                    <td class="ca-column">🏠 Éclairage/Moteurs</td>
+                </tr>
+            </table>
+            
+            <div class="visualization">
+                <h3>Démonstration Visuelle :</h3>
+                <div class="circuit-diagram">
+                    Circuit double :<br>
+                    CC: [Batterie 5V]──[LED Rouge]──┤<br>
+                    CA: [Générateur]───[LED Verte]──┤  ← Observer la différence!
+                </div>
+            </div>
+        </section>
+        
+        <section class="tab-content" id="part4">
+            <h2>🔧 Redressement - Du CA au CC</h2>
+            
+            <div class="animation-box">
+                <h3>Animation Pédagogique : Pont de Diodes</h3>
+                <div class="circuit-diagram">
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AC ───┬──[D1]───┐<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[D4]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[D2]<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AC ───┴──[D3]───┘<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Charge
+                </div>
+            </div>
+            
+            <h3>Circuit Redresseur Tinkercad :</h3>
+            <div class="circuit-diagram">
+                AC Source ───[Pont de Diodes]───[Condensateur 100µF]───[R 1kΩ]─── GND
+            </div>
+            
+            <div class="visualization">
+                <h3>Observation Oscilloscope :</h3>
+                <div class="oscilloscope" style="height: 150px;">
+                    <div class="oscilloscope-grid"></div>
+                    <!-- Cette onde serait normalement générée par JavaScript -->
+                    <svg class="ca-wave" viewBox="0 0 100 100" preserveAspectRatio="none" style="height: 100%;">
+                        <path class="ca-wave-path" d="M0,50 Q10,10 20,50 T40,50 T60,50 T80,50 T100,50" 
+                              style="stroke: #ff9800; stroke-width: 2;" />
+                    </svg>
+                </div>
+                <p>Signal après redressement (onde positive seulement)</p>
+            </div>
+            
+            <div class="transformer-demo">
+                <div style="text-align: center;">
+                    <div class="coil" style="background: #8d6e63; border-radius: 5px;">
+                        <div class="voltage-indicator">220V</div>
+                    </div>
+                    <div>Primaire</div>
+                </div>
+                <div style="font-size: 2rem;">→</div>
+                <div style="text-align: center;">
+                    <div class="coil" style="background: #8d6e63; border-radius: 5px;">
+                        <div class="voltage-indicator">12V</div>
+                    </div>
+                    <div>Secondaire</div>
+                </div>
+            </div>
+            <p style="text-align: center;">Le transformateur abaisse la tension CA pour la rendre utilisable</p>
+        </section>
+        
+        <section class="tab-content" id="quiz">
+            <div class="interactive-quiz">
+                <h2>🎓 Quiz Interactif</h2>
+                <p><strong>"Devinez si c'est du CC ou du CA!"</strong></p>
+                
+                <div class="quiz-item" data-answer="ca">
+                    <p>🔌 <strong>Prises murales</strong> → <span class="answer" style="display:none; color:#2196f3; font-weight:bold;">CA</span></p>
+                    <button class="show-answer">Afficher la réponse</button>
+                </div>
+                
+                <div class="quiz-item" data-answer="cc">
+                    <p>🔋 <strong>Batterie voiture</strong> → <span class="answer" style="display:none; color:#4caf50; font-weight:bold;">CC</span></p>
+                    <button class="show-answer">Afficher la réponse</button>
+                </div>
+                
+                <div class="quiz-item" data-answer="ca">
+                    <p>⚡ <strong>Lignes haute tension</strong> → <span class="answer" style="display:none; color:#2196f3; font-weight:bold;">CA</span></p>
+                    <button class="show-answer">Afficher la réponse</button>
+                </div>
+                
+                <div class="quiz-item" data-answer="cc">
+                    <p>📱 <strong>Chargeur téléphone</strong> → <span class="answer" style="display:none; color:#4caf50; font-weight:bold;">CC (après conversion)</span></p>
+                    <button class="show-answer">Afficher la réponse</button>
+                </div>
+                
+                <h3 style="margin-top:20px;">Expérience Virtuelle : "Que se passe-t-il si..."</h3>
+                <ul class="steps">
+                    <li>On branche une LED directement sur du CA 220V? <span style="color:red; font-weight:bold;">💥 DESTRUCTION!</span></li>
+                    <li>On alimente un moteur CA avec du CC? <span style="color:orange; font-weight:bold;">🛑 Ne tourne pas</span></li>
+                    <li>On inverse les bornes d'un appareil CC? <span style="color:orange; font-weight:bold;">🔄 Marche à l'envers ou pas</span></li>
+                </ul>
+            </div>
+            
+            <div class="conclusion">
+                <h2>📈 Synthèse Animée</h2>
+                
+                <h3>Résumé des Différences Clés :</h3>
+                
+                <div class="visualization">
+                    <div class="circuit-diagram" style="background:#4caf50; color:white;">
+                        COURANT CONTINU (CC) :<br>
+                        Électrons: →→→→→→→→→ (flux constant)<br>
+                        Usage: Électronique, batteries<br>
+                        Avantage: Stable, contrôlable
+                    </div>
+                    
+                    <div class="circuit-diagram" style="background:#2196f3; color:white; margin-top:15px;">
+                        COURANT ALTERNATIF (CA) :<br>
+                        Électrons: ⇄⇄⇄⇄⇄⇄⇄⇄ (oscillations)<br>
+                        Usage: Distribution, moteurs<br>
+                        Avantage: Transformable, peu de pertes
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOUVELLE SECTION : Schémas Tinkercad Détaillés -->
+        <section id="tinkercad-schemas" class="part detailed-schemas">
+            <h2>🔌 Schémas Détaillés des Circuits Tinkercad</h2>
+            
+            <div class="animation-box">
+                <h3>4 Circuits Essentiels à Simuler</h3>
+                <p>Voici les 4 circuits principaux que vous devrez recréer dans Tinkercad pour compléter ce TP.</p>
+            </div>
+
+            <div class="tinkercad-tips">
+                <h3>💡 Conseils pour Tinkercad</h3>
+                <ul>
+                    <li>Utilisez le mode "Simulation" pour voir les valeurs en temps réel</li>
+                    <li>Cliquez droit sur les composants pour ajuster leurs propriétés</li>
+                    <li>Utilisez le multimètre virtuel pour mesurer tension et courant</li>
+                    <li>L'oscilloscope permet de visualiser les formes d'onde CA</li>
+                    <li>Sauvegardez vos circuits pour y revenir plus tard</li>
+                </ul>
+            </div>
+
+            <!-- Circuit 1 -->
+            <div class="circuit-card">
+                <div class="circuit-header">
+                    <h3>Circuit 1: CC Simple avec LED</h3>
+                    <span class="circuit-badge">Niveau: Débutant</span>
+                </div>
+                <div class="circuit-content">
+                    <div class="circuit-diagram">
+                        +5V (DC) ───[R 220Ω]───[LED]─── GND
+                                |               |
+                            Voltmètre       Ampèremètre
+                    </div>
+                    
+                    <div class="components-list">
+                        <h4>📋 Composants nécessaires:</h4>
+                        <ul>
+                            <li>Source CC (5V DC)</li>
+                            <li>Résistance 220Ω</li>
+                            <li>LED (rouge ou verte)</li>
+                            <li>Multimètre (voltmètre et ampèremètre)</li>
+                            <li>Fils de connexion</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="simulation-steps">
+                        <h4>🔧 Étapes de simulation:</h4>
+                        <ol>
+                            <li>Placer la source CC (5V) sur le plan de travail</li>
+                            <li>Ajouter une résistance de 220Ω en série</li>
+                            <li>Connecter une LED en respectant la polarité (anode vers +)</li>
+                            <li>Compléter le circuit avec un retour à la masse (GND)</li>
+                            <li>Ajouter un voltmètre en parallèle avec la LED</li>
+                            <li>Ajouter un ampèremètre en série dans le circuit</li>
+                            <li>Lancer la simulation et noter les mesures</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="measurements">
+                        <h4>📊 Mesures attendues:</h4>
+                        <div class="measurement-item">
+                            <span>Tension aux bornes de la LED:</span>
+                            <span><strong>≈ 2.1V</strong></span>
+                        </div>
+                        <div class="measurement-item">
+                            <span>Courant dans le circuit:</span>
+                            <span><strong>≈ 13.6 mA</strong></span>
+                        </div>
+                        <div class="measurement-item">
+                            <span>État de la LED:</span>
+                            <span><strong>Allumée stable</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Circuit 2 -->
+            <div class="circuit-card">
+                <div class="circuit-header">
+                    <h3>Circuit 2: CA avec Visualisation</h3>
+                    <span class="circuit-badge">Niveau: Intermédiaire</span>
+                </div>
+                <div class="circuit-content">
+                    <div class="circuit-diagram">
+                        Générateur CA (5V, 50Hz) ───[R 1kΩ]─── GND
+                                      |
+                                [Oscilloscope]
+                                      |
+                                     GND
+                    </div>
+                    
+                    <div class="components-list">
+                        <h4>📋 Composants nécessaires:</h4>
+                        <ul>
+                            <li>Générateur de signal CA (5V, 50Hz)</li>
+                            <li>Résistance 1kΩ</li>
+                            <li>Oscilloscope</li>
+                            <li>Multimètre</li>
+                            <li>Fils de connexion</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="simulation-steps">
+                        <h4>🔧 Étapes de simulation:</h4>
+                        <ol>
+                            <li>Placer le générateur CA sur le plan de travail</li>
+                            <li>Régler la tension à 5V et la fréquence à 50Hz</li>
+                            <li>Ajouter une résistance de 1kΩ en série</li>
+                            <li>Connecter l'oscilloscope en parallèle avec la résistance</li>
+                            <li>Ajouter un multimètre pour mesurer la tension RMS</li>
+                            <li>Lancer la simulation et observer l'oscilloscope</li>
+                            <li>Noter la forme d'onde et les valeurs mesurées</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="measurements">
+                        <h4>📊 Mesures attendues:</h4>
+                        <div class="measurement-item">
+                            <span>Tension crête à crête:</span>
+                            <span><strong>≈ 10V (2×5V)</strong></span>
+                        </div>
+                        <div class="measurement-item">
+                            <span>Tension RMS (multimètre):</span>
+                            <span><strong>≈ 3.54V</strong></span>
+                        </div>
+                        <div class="measurement-item">
+                            <span>Fréquence de l'onde:</span>
+                            <span><strong>50 Hz</strong></span>
+                        </div>
+                        <div class="measurement-item">
+                            <span>Forme d'onde:</span>
+                            <span><strong>Sinusoïdale</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Circuit 3 -->
+            <div class="circuit-card">
+                <div class="circuit-header">
+                    <h3>Circuit 3: Comparaison CC/CA</h3>
+                    <span class="circuit-badge">Niveau: Intermédiaire</span>
+                </div>
+                <div class="circuit-content">
+                    <div class="circuit-diagram">
+                        Branche CC:   +5V ───[R 220Ω]───[LED Rouge]─── GND
+                        Branche CA:   Générateur CA ───[R 1kΩ]───[LED Verte]─── GND
+                    </div>
+                    
+                    <div class="components-list">
+                        <h4>📋 Composants nécessaires:</h4>
+                        <ul>
+                            <li>Source CC (5V DC)</li>
+                            <li>Générateur CA (5V, 50Hz)</li>
+                            <li>2 résistances (220Ω et 1kΩ)</li>
+                            <li>2 LEDs (rouge et verte)</li>
+                            <li>Oscilloscope (optionnel)</li>
+                            <li>Fils de connexion</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="simulation-steps">
+                        <h4>🔧 Étapes de simulation:</h4>
+                        <ol>
+                            <li>Créer deux branches parallèles sur le plan de travail</li>
+                            <li>Dans la première branche: Source CC → R 220Ω → LED rouge → GND</li>
+                            <li>Dans la deuxième branche: Générateur CA → R 1kΩ → LED verte → GND</li>
+                            <li>Lancer la simulation et observer le comportement des LEDs</li>
+                            <li>Noter les différences d'allumage entre les deux LEDs</li>
+                            <li>Si possible, visualiser les deux signaux sur l'oscilloscope</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="measurements">
+                        <h4>📊 Observations attendues:</h4>
+                        <div class="measurement-item">
+                            <span>LED rouge (CC):</span>
+                            <span><strong>Allumage constant et stable</strong></span>
+                        </div>
+                        <div class="measurement-item">
+                            <span>LED verte (CA):</span>
+                            <span><strong>Clignotement rapide à 100Hz</strong></span>
+                        </div>
+                        <div class="measurement-item">
+                            <span>Différence visuelle:</span>
+                            <span><strong>Évidente - stable vs clignotant</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Circuit 4 -->
+            <div class="circuit-card">
+                <div class="circuit-header">
+                    <h3>Circuit 4: Redresseur CA→CC</h3>
+                    <span class="circuit-badge">Niveau: Avancé</span>
+                </div>
+                <div class="circuit-content">
+                    <div class="circuit-diagram">
+                        CA ───┬──[D1]───┐
+                              │         │
+                        GND ──┴──[D3]───┼───[C 100µF]───[R 1kΩ]─── GND
+                              │         │
+                        CA ───┴──[D2]───┘
+                              │
+                        GND ──┘
+                    </div>
+                    
+                    <div class="components-list">
+                        <h4>📋 Composants nécessaires:</h4>
+                        <ul>
+                            <li>Générateur CA (12V, 50Hz)</li>
+                            <li>4 diodes (1N4007 ou équivalent)</li>
+                            <li>Condensateur électrolytique 100µF</li>
+                            <li>Résistance 1kΩ</li>
+                            <li>Oscilloscope</li>
+                            <li>Multimètre</li>
+                            <li>Fils de connexion</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="simulation-steps">
+                        <h4>🔧 Étapes de simulation:</h4>
+                        <ol>
+                            <li>Placer le générateur CA (12V, 50Hz)</li>
+                            <li>Construire un pont de diodes avec les 4 diodes</li>
+                            <li>Connecter le condensateur en parallèle avec la charge</li>
+                            <li>Ajouter la résistance de 1kΩ comme charge</li>
+                            <li>Connecter l'oscilloscope en sortie du pont</li>
+                            <li>Lancer la simulation et observer la forme d'onde</li>
+                            <li>Mesurer la tension DC en sortie avec le multimètre</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="measurements">
+                        <h4>📊 Mesures attendues:</h4>
+                        <div class="measurement-item">
+                            <span>Tension CA d'entrée:</span>
+                            <span><strong>12V RMS (≈17V crête)</strong></span>
+                        </div>
+                        <div class="measurement-item">
+                            <span>Tension DC de sortie (sans C):</span>
+                            <span><strong>≈15V (ondulée)</strong></span>
+                        </div>
+                        <div class="measurement-item">
+                            <span>Tension DC de sortie (avec C):</span>
+                            <span><strong>≈14V (lissée)</strong></span>
+                        </div>
+                        <div class="measurement-item">
+                            <span>Forme d'onde après redressement:</span>
+                            <span><strong>Positive seulement</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="part">
+            <h2>📋 Travail à Rendre</h2>
+            
+            <h3>Rapport Structuré :</h3>
+            <ol class="steps">
+                <li><strong>Schémas</strong> des 4 circuits Tinkercad</li>
+                <li><strong>Captures d'écran</strong> des oscilloscopes</li>
+                <li><strong>Tableau comparatif</strong> rempli</li>
+                <li><strong>Analyse</strong> des différences observées</li>
+                <li><strong>Applications</strong> trouvées dans la vie quotidienne</li>
+            </ol>
+            
+            <div class="questions">
+                <h3>Questions de Réflexion :</h3>
+                <ul class="steps">
+                    <li>Pourquoi le CA est-il préféré pour le transport d'électricité?</li>
+                    <li>Comment votre chargeur de téléphone convertit-il le CA en CC?</li>
+                    <li>Quelle type de courant utiliseriez-vous pour un drone? Pourquoi?</li>
+                </ul>
+            </div>
+        </section>
+        
+        <footer>
+            <div class="copyright">© Copyright Protected 2025/2026 - Dr. A. BLORFAN</div>
+            <div class="contact">Contact: ablorfan2015@gmail.com</div>
+            <div style="margin-top:10px; font-size:0.9rem;">Tous droits réservés - Reproduction interdite sans autorisation</div>
+        </footer>
+    </div>
+
+    <script>
+        // Animation des éléments de matériel
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation des éléments de matériel
+            const materialItems = document.querySelectorAll('.material-item');
+            materialItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.classList.add('animated');
+                }, index * 100);
+            });
+            
+            // Gestion des onglets
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    
+                    // Désactiver tous les onglets
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(tc => tc.classList.remove('active'));
+                    
+                    // Activer l'onglet sélectionné
+                    tab.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Gestion du quiz interactif
+            const showAnswerButtons = document.querySelectorAll('.show-answer');
+            showAnswerButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const answer = this.previousElementSibling;
+                    answer.style.display = 'inline';
+                    this.style.display = 'none';
+                });
+            });
+            
+            // Animation de l'onde CA
+            const caWave = document.querySelector('.ca-wave-path');
+            let phase = 0;
+            
+            function animateWave() {
+                phase += 0.05;
+                const d = `M0,50 Q25,${10 + Math.sin(phase)*10} 50,50 T100,50`;
+                caWave.setAttribute('d', d);
+                requestAnimationFrame(animateWave);
+            }
+            
+            animateWave();
+            
+            // Animation des électrons supplémentaires
+            const electronContainers = document.querySelectorAll('.electron-container');
+            electronContainers.forEach(container => {
+                for(let i = 0; i < 5; i++) {
+                    const electron = document.createElement('div');
+                    electron.className = container.querySelector('.electron').className;
+                    electron.style.top = `${20 + i*15}%`;
+                    electron.style.animationDelay = `${i*0.3}s`;
+                    container.appendChild(electron);
+                }
+            });
+
+            // Gestion de l'affichage des schémas détaillés
+            const showSchemasButton = document.getElementById('showSchemas');
+            const detailedSchemas = document.querySelector('.detailed-schemas');
+            
+            showSchemasButton.addEventListener('click', function() {
+                // Basculer l'affichage des schémas détaillés
+                detailedSchemas.classList.toggle('active');
+                
+                // Changer le texte du bouton
+                if (detailedSchemas.classList.contains('active')) {
+                    this.innerHTML = '<span style="margin-right: 8px;">🔌</span> Masquer les Schémas Détaillés';
+                    // Faire défiler jusqu'aux schémas
+                    detailedSchemas.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    this.innerHTML = '<span style="margin-right: 8px;">🔌</span> Voir les Schémas Tinkercad Détaillés';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
